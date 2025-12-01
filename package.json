@@ -1,0 +1,13 @@
+{
+  "name": "sistema-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema base de E-commerce sin chatbot, con métricas de interacción",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

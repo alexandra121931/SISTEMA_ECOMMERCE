@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Métricas - InnovVentas</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <img src="/images/logo.svg" alt="InnovVentas" class="logo" />
+        <h1>Métricas</h1>
+      </div>
+      <nav class="nav">
+        <a href="/index.html">Inicio</a>
+        <a href="/faq.html">Preguntas Frecuentes</a>
+        <a href="/metrics.html" aria-current="page">Métricas</a>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <h2>Resumen</h2>
+        <div id="metrics" class="cards"></div>
+      </section>
+    </main>
+    <footer>
+      <small>© 2025 InnovVentas</small>
+    </footer>
+    <script>
+      async function loadMetrics() {
+        const res = await fetch('/api/metrics');
+        const data = await res.json();
+        const el = document.getElementById('metrics');
+        const conv = (data.conversionRate * 100).toFixed(1);
+        const bars = Object.entries(data.counts).map(([k,v]) => {
+          const w = Math.min(100, 10 * v);
+          return `<div class="bar"><span>${k}</span><div class="bar-fill" style="width:${w}%"></div><b>${v}</b></div>`;
+        }).join('');
+        el.innerHTML = `
+          <div class="card"><h3>Abandono</h3><p>${data.abandonment}</p></div>
+          <div class="card"><h3>Conversión</h3><p>${conv}%</p></div>
+          <div class="card wide"><h3>Eventos</h3><div class="bars">${bars}</div></div>
+        `;
+      }
+      loadMetrics();
+      fetch('/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'metrics_view', page: 'metrics' }) });
+    </script>
+  </body>
+</html>

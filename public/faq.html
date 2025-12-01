@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preguntas Frecuentes - InnovVentas</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <img src="/images/logo.svg" alt="InnovVentas" class="logo" />
+        <h1>Preguntas Frecuentes</h1>
+      </div>
+      <nav class="nav">
+        <a href="/index.html">Inicio</a>
+        <a href="/faq.html" aria-current="page">Preguntas Frecuentes</a>
+        <a href="/metrics.html">Métricas</a>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <h2>Generales</h2>
+        <details>
+          <summary>¿Cuáles son los métodos de pago aceptados?</summary>
+          <p>Aceptamos tarjetas de crédito/débito, transferencias y billeteras digitales.</p>
+        </details>
+        <details>
+          <summary>¿Cuál es el tiempo de entrega?</summary>
+          <p>Entre 2 y 5 días hábiles según la ubicación.</p>
+        </details>
+        <details>
+          <summary>¿Cómo verificar disponibilidad de un producto?</summary>
+          <p>En la página del producto se muestra el stock actualizado.</p>
+        </details>
+      </section>
+      <section>
+        <h2>Especificaciones técnicas</h2>
+        <details>
+          <summary>¿Los auriculares son compatibles con iOS y Android?</summary>
+          <p>Sí, son compatibles con ambos sistemas operativos.</p>
+        </details>
+        <details>
+          <summary>¿El smartwatch es resistente al agua?</summary>
+          <p>Sí, cuenta con certificación 5ATM para inmersión ligera.</p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <small>© 2025 InnovVentas</small>
+    </footer>
+    <script>
+      fetch('/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'faq_view', page: 'faq' }) });
+    </script>
+  </body>
+</html>

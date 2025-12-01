@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+  --bg: #0b1220;
+  --bg-soft: #0f1a2f;
+  --card: #121a2b;
+  --text: #e9eefb;
+  --muted: #a9b4d0;
+  --primary: #4c8cf5;
+  --primary-2: #6ad67a;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%); color: var(--text); }
+.site-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; position: sticky; top: 0; backdrop-filter: saturate(120%) blur(6px); background: rgba(12, 18, 30, 0.6); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.brand { display: flex; align-items: center; gap: .75rem; }
+.logo { width: 36px; height: 36px; }
+.nav a { margin-right: 1rem; color: var(--text); text-decoration: none; opacity: .9; }
+.nav a:hover { opacity: 1; }
+.badge { display: inline-block; min-width: 22px; padding: 2px 6px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 12px; }
+main { padding: 0 2rem 2.5rem; }
+.hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: center; padding: 3rem 0; }
+.hero-content h2 { font-size: 2.2rem; margin: 0 0 .5rem; }
+.hero-content p { color: var(--muted); margin: 0 0 1rem; }
+.hero-actions { display: flex; gap: .75rem; }
+.btn { display: inline-block; padding: .7rem 1rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); color: var(--text); background: rgba(255,255,255,0.05); text-decoration: none; }
+.btn.primary { background: linear-gradient(135deg, var(--primary) 0%, #6aa8ff 100%); border: none; }
+.hero-art { position: relative; height: 220px; border-radius: 16px; background: url('/proxy?url=https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1400&q=60') center/cover no-repeat, linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); box-shadow: var(--shadow); overflow: hidden; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(60deg, rgba(255,255,255,.05), rgba(255,255,255,.05) 2px, transparent 2px, transparent 6px); mix-blend-mode: lighten; animation: shimmer 12s linear infinite; }
+@keyframes shimmer { 0% { transform: translateX(0); } 100% { transform: translateX(30%); } }
+.catalog-section h2 { margin: 1rem 0; }
+.catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+.product { display: grid; grid-template-rows: auto 1fr; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03)); box-shadow: var(--shadow); overflow: hidden; transform: translateY(0); transition: transform .2s ease, box-shadow .2s ease; }
+.product:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+.product-media { position: relative; background: #0b1526; display: grid; place-items: center; padding: 0; height: 180px; overflow: hidden; }
+.product-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.95) contrast(1.05); }
+.badge-new { background: var(--primary-2); }
+.product-info { padding: 1rem 1.2rem; }
+.meta { display: flex; align-items: center; justify-content: space-between; margin: .6rem 0 1rem; }
+.price { font-weight: 700; letter-spacing: .3px; }
+.rating { color: #ffd86b; }
+.actions { display: flex; gap: .5rem; }
+.wish.btn { width: 44px; }
+.wish.btn.active { background: rgba(255, 78, 93, .25); border-color: rgba(255, 78, 93, .6); }
+.checkout { margin-top: 2rem; }
+#cart { list-style: none; padding: 0; margin: 0; }
+#cart li { display: flex; justify-content: space-between; align-items: center; padding: .6rem .4rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+footer { padding: 1rem 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.08); }
+.toast { position: fixed; bottom: 16px; right: 16px; background: rgba(26, 38, 60, .95); color: var(--text); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: .7rem 1rem; box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); transition: all .2s ease; }
+.toast.show { opacity: 1; transform: translateY(0); }
+@media (max-width: 840px) { .hero { grid-template-columns: 1fr; } }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.card { border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: rgba(255,255,255,.06); padding: 1rem; box-shadow: var(--shadow); }
+.card.wide { grid-column: span 2; }
+.bars { display: grid; gap: .6rem; }
+.bar { display: grid; grid-template-columns: 1fr auto 40px; align-items: center; gap: .5rem; }
+.bar span { color: var(--muted); }
+.bar-fill { height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--primary), #6aa8ff); }
+/* Chat */
+.chat-toggle { position: fixed; bottom: 20px; right: 20px; z-index: 1000; background: linear-gradient(135deg, var(--primary), #6aa8ff); color: #fff; border: none; border-radius: 999px; padding: .7rem 1rem; box-shadow: var(--shadow); cursor: pointer; }
+.chat-root { position: fixed; bottom: 90px; right: 20px; width: 380px; height: 560px; z-index: 1000; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: rgba(18, 26, 43, .95); box-shadow: var(--shadow); display: none; overflow: hidden; }
+.chat-root.open { display: block; }
+.fallback-chat { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+.fallback-chat header { padding: .6rem .8rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+.fallback-chat .messages { padding: .8rem; display: grid; gap: .6rem; align-content: start; overflow-y: auto; }
+.fallback-chat .msg { padding: .6rem .8rem; border-radius: 12px; max-width: 80%; }
+.fallback-chat .msg.bot { background: rgba(255,255,255,.06); }
+.fallback-chat .msg.me { background: rgba(76, 140, 245, .25); justify-self: end; }
+.fallback-chat form { display: grid; grid-template-columns: 1fr auto; gap: .5rem; padding: .6rem .8rem; border-top: 1px solid rgba(255,255,255,.08); }
+.fallback-chat input { border-radius: 10px; border: 1px solid rgba(255,255,255,.15); color: var(--text); background: rgba(255,255,255,.04); padding: .6rem .7rem; }
+.fallback-chat button { border-radius: 10px; border: 1px solid rgba(255,255,255,.15); color: var(--text); background: rgba(255,255,255,.1); padding: .6rem .7rem; }

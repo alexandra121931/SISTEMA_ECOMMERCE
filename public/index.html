@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InnovVentas - E-commerce base</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <img src="/images/logo.svg" alt="InnovVentas" class="logo" />
+        <h1>InnovVentas</h1>
+      </div>
+      <nav class="nav">
+        <a href="/index.html">Inicio</a>
+        <a href="/faq.html">Preguntas Frecuentes</a>
+        <a href="/metrics.html">Métricas</a>
+        <a href="#" class="cart-link">Carrito <span id="cart-count" class="badge">0</span></a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <h2>Eleva tu experiencia tecnológica</h2>
+          <p>Descubre audio inmersivo, monitoreo inteligente y rendimiento portátil.</p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn primary">Ver catálogo</a>
+            <a href="/faq.html" class="btn">Ver FAQs</a>
+          </div>
+        </div>
+        <div class="hero-art"></div>
+      </section>
+      <section id="catalogo" class="catalog-section">
+        <h2>Productos destacados</h2>
+        <div class="catalog">
+          <div class="product" data-id="p1" data-name="Auriculares Pro" data-price="149.00">
+            <div class="product-media">
+              <img src="/proxy?url=https://images.unsplash.com/photo-1518444021260-3a39d76ee0c4?auto=format&fit=crop&w=1200&q=60" alt="Auriculares Pro" />
+              <span class="badge badge-new">Nuevo</span>
+            </div>
+            <div class="product-info">
+              <h3>Auriculares Pro</h3>
+              <p>Cancelación activa de ruido, Bluetooth 5.3</p>
+              <div class="meta">
+                <span class="price">$149.00</span>
+                <span class="rating">★★★★★</span>
+              </div>
+              <div class="actions">
+                <button class="add-to-cart btn primary">Agregar al carrito</button>
+                <button class="wish btn" data-wish="p1">♥</button>
+              </div>
+            </div>
+          </div>
+          <div class="product" data-id="p2" data-name="Smartwatch X" data-price="199.00">
+            <div class="product-media">
+              <img src="/proxy?url=https://images.unsplash.com/photo-1516574187841-2320db26db6b?auto=format&fit=crop&w=1200&q=60" alt="Smartwatch X" />
+              <span class="badge">Top ventas</span>
+            </div>
+            <div class="product-info">
+              <h3>Smartwatch X</h3>
+              <p>Monitor cardíaco, GPS, 5ATM</p>
+              <div class="meta">
+                <span class="price">$199.00</span>
+                <span class="rating">★★★★☆</span>
+              </div>
+              <div class="actions">
+                <button class="add-to-cart btn primary">Agregar al carrito</button>
+                <button class="wish btn" data-wish="p2">♥</button>
+              </div>
+            </div>
+          </div>
+          <div class="product" data-id="p3" data-name="Laptop Lite" data-price="899.00">
+            <div class="product-media">
+              <img src="/proxy?url=https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=60" alt="Laptop Lite" />
+            </div>
+            <div class="product-info">
+              <h3>Laptop Lite</h3>
+              <p>Intel i5, 16GB RAM, 512GB SSD</p>
+              <div class="meta">
+                <span class="price">$899.00</span>
+                <span class="rating">★★★★☆</span>
+              </div>
+              <div class="actions">
+                <button class="add-to-cart btn primary">Agregar al carrito</button>
+                <button class="wish btn" data-wish="p3">♥</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="checkout">
+        <h2>Carrito</h2>
+        <ul id="cart"></ul>
+        <div class="actions">
+          <button id="start-checkout">Iniciar compra</button>
+          <button id="complete-checkout">Completar compra</button>
+        </div>
+      </section>
+      <section class="coming-soon">
+        <h2>Soporte automático</h2>
+        <p>El chatbot se integrará próximamente. Mientras tanto, consulta las <a href="/faq.html">Preguntas Frecuentes</a>.</p>
+      </section>
+    </main>
+    <footer>
+      <small>© 2025 InnovVentas</small>
+    </footer>
+    <button id="chat-toggle" class="chat-toggle">Chat</button>
+    <div id="chat-root" class="chat-root" aria-hidden="true"></div>
+    <script src="/app.js"></script>
+    <script src="/chat.js"></script>
+  </body>
+</html>
